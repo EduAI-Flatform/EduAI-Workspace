@@ -71,3 +71,13 @@ Missing an applicable gate means `VERIFYING`, not `DONE`.
 ## Financial boundary
 
 Admin Commerce UI may display and operate only through existing authorized contracts. This roadmap does not authorize payment activation, settlement/reconciliation changes, real refunds or any mutation that conflicts with the active AI-DOS payment lane.
+
+## Delivery checkpoint — 2026-12-05
+
+Conversation delivery batches `ADMIN-UX-01…10` are distinct from the canonical `ADM-00…07` phase IDs above. Do not infer canonical phase completion from batch numbering.
+
+- Frontend PR #66 deployed the first batch; test-fixture follow-up PR #67 was merged as `03efc127845aacf83b6b59a873124657241f9a5a`; CI and production deployment succeeded.
+- Batch 06–10: [Frontend PR #68](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/pull/68), head `9645808543d8d859d4652fb5916e43ac065b144e`. Targeted account, benefits, career, partner, platform governance and accessibility hardening. No backend authorization or financial mutation changes.
+- Verification: [Frontend CI](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/actions/runs/47476128683). Status at checkpoint: in progress. Synthetic regression tests added; full authenticated production UAT, visual acceptance and canonical completion gates remain open.
+
+Keep `VERIFYING` for this delivery batch until applicable gates have recorded evidence. No real user, wallet, payment or policy mutations were performed for testing.
