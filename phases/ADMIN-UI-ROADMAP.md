@@ -1,7 +1,7 @@
 # EduAI Admin UI & Admin Completion Roadmap
 
 **Program:** `ADMIN-UI`  
-**Status:** IN PROGRESS  
+**Status:** VERIFYING  
 **Target:** `https://eduai.giaoducso.org.vn/admin/dashboard/*`  
 **Execution model:** major-phase owner start; autonomous same-phase delivery thereafter
 
@@ -85,3 +85,14 @@ Conversation delivery batches `ADMIN-UX-01…10` are distinct from the canonical
 - The merged feature branch `feat/admin-ux-06-10-hardening` still exists. The available GitHub actions in this session do not expose a branch-delete operation, so branch cleanup remains pending.
 
 Keep the overall program at `VERIFYING`, not `DONE`, until authenticated post-deploy runtime/visual UAT and branch cleanup have evidence. No real user, wallet, payment, refund, reconciliation or policy mutation was performed for acceptance.
+
+
+## Follow-up verification — 2026-12-05
+
+- [Frontend PR #69](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/pull/69) merged at `1cf1ab708a85eb72a79b834f3d974f3415b7931f` after all four PR CI jobs passed.
+- [Production deployment #47483562639](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/actions/runs/47483562639) succeeded. It checked out the exact main SHA, rebuilt the frontend, passed `nginx -t`, reloaded Nginx and passed direct HTTPS GET checks for 24 routes (Admin pages, membership configuration query, profile, billing, billing detail, settings and support), each returning HTTP 200.
+- Post-push [Frontend CI #47483562694](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/actions/runs/47483562694) was still running at this checkpoint; its final result must be checked before closing the CI gate.
+- The authenticated Chrome Admin tab available to the read-only browser connection remains last opened on 2026-12-04, before this deployment. The connector exposes tab listing and page reading only, not refresh/navigation/click; the authenticated live visual UAT therefore still requires a refreshed browser session and cannot be marked PASS from stale page text.
+- Feature branches `feat/admin-ux-06-10-hardening` and `fix/deploy-admin-route-smoke` remain on the remote after merge. The current GitHub connector exposes no branch-delete operation; do not claim branch cleanup is complete.
+
+The 24-route check proves server-side SPA fallback/direct URL delivery (HTTP 200), not authenticated React rendering or the correctness of data returned by admin APIs. Keep `RUNTIME_UAT` and `BRANCH_CLEANUP` open; overall program remains `VERIFYING`. No production write, refund, payment, settlement, or policy mutation was performed.
