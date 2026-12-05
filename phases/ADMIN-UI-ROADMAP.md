@@ -1,7 +1,7 @@
 # EduAI Admin UI & Admin Completion Roadmap
 
 **Program:** `ADMIN-UI`  
-**Status:** PLANNED  
+**Status:** IN PROGRESS  
 **Target:** `https://eduai.giaoducso.org.vn/admin/dashboard/*`  
 **Execution model:** major-phase owner start; autonomous same-phase delivery thereafter
 
@@ -72,12 +72,16 @@ Missing an applicable gate means `VERIFYING`, not `DONE`.
 
 Admin Commerce UI may display and operate only through existing authorized contracts. This roadmap does not authorize payment activation, settlement/reconciliation changes, real refunds or any mutation that conflicts with the active AI-DOS payment lane.
 
-## Delivery checkpoint — 2026-12-05
+## Delivery checkpoint — 2026-12-05 (production deployment verified)
 
 Conversation delivery batches `ADMIN-UX-01…10` are distinct from the canonical `ADM-00…07` phase IDs above. Do not infer canonical phase completion from batch numbering.
 
-- Frontend PR #66 deployed the first batch; test-fixture follow-up PR #67 was merged as `03efc127845aacf83b6b59a873124657241f9a5a`; CI and production deployment succeeded.
-- Batch 06–10: [Frontend PR #68](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/pull/68), head `9645808543d8d859d4652fb5916e43ac065b144e`. Targeted account, benefits, career, partner, platform governance and accessibility hardening. No backend authorization or financial mutation changes.
-- Verification: [Frontend CI](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/actions/runs/47476128683). Status at checkpoint: in progress. Synthetic regression tests added; full authenticated production UAT, visual acceptance and canonical completion gates remain open.
+- Frontend PR #66 deployed the first batch; test-fixture follow-up PR #67 was merged as `03efc127845aacf83b6b59a873124657241f9a5a`.
+- Batch 06–10: [Frontend PR #68](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/pull/68) merged into `main` at `8f27c5e2f2497bba381723f6a910649608e4720e`.
+- [Frontend CI #47479027184](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/actions/runs/47479027184): all four jobs succeeded. Unit/build report: 171 test files and 797 tests passed; production dependency audit `npm audit --omit=dev --audit-level=high` found 0 vulnerabilities. GDS browser run reported 193 passed and one flaky test that passed on retry.
+- [Production deployment #47479027173](https://github.com/EduAI-Flatform/EduAI-Front-End-Web/actions/runs/47479027173): Validate/build, VPS deploy and notification jobs all succeeded. The VPS checked out the exact merge SHA, built `dist`, passed `nginx -t`, reloaded Nginx, and the HTTPS root health check passed.
+- Deployment-time `npm ci` also reported 4 audit findings in the full dependency tree (3 moderate, 1 high); the production-only audit passed. Treat this as a development/build dependency follow-up, not as a production dependency audit failure.
+- The connected Chrome tab currently available to the read-only Browser connector was last opened before this deployment. It cannot refresh/navigate or interact, and the web reader cannot access the authenticated admin route. Therefore post-deploy authenticated visual/runtime UAT is not yet evidenced.
+- The merged feature branch `feat/admin-ux-06-10-hardening` still exists. The available GitHub actions in this session do not expose a branch-delete operation, so branch cleanup remains pending.
 
-Keep `VERIFYING` for this delivery batch until applicable gates have recorded evidence. No real user, wallet, payment or policy mutations were performed for testing.
+Keep the overall program at `VERIFYING`, not `DONE`, until authenticated post-deploy runtime/visual UAT and branch cleanup have evidence. No real user, wallet, payment, refund, reconciliation or policy mutation was performed for acceptance.
