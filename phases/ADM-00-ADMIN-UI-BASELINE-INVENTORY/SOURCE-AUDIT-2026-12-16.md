@@ -42,3 +42,12 @@ Blue/navy/white base, purple accent; list-first page composition, compact Create
 
 ## Remaining ADM-00 gates
 Full render/state and backend contract inspection; Stitch evidence inventory; authenticated route tests at 320/375/390/412/768/1024/1440; keyboard/focus/overflow/error/filter/pagination; baseline test execution, CI and reviewed merge. No PASS asserted. SPR25-007 financial gate remains unchanged.
+
+## Additional inspection — 2026-12-16
+- Live authenticated Commerce tab was readable through connected browser at /admin/dashboard/commerce, last opened 2026-12-16 01:57:57 UTC. It displayed the Admin grouped sidebar, public Trang chủ duplicate, Commerce tabs (catalog, orders, reconciliation, refunds, legacy entitlements), search and saleability filter, paginated catalog and no selected-course edit form. This is a read-only snapshot of **one** route, not seven-width interactive UAT.
+- Voucher page: source line 183 renders voucher form unconditionally; Create button resets form and selection. Violates list-first requirement.
+- Scholarship page: source line 94 renders campaign form unconditionally; create() resets state. Violates list-first requirement.
+- TMI Rewards page: source line 210 renders reward form unconditionally; Create button resets state. Violates list-first requirement.
+- Jobs: unconditional form; Mentors: already decided records keep disabled approval controls, as above.
+- Browser connector supports listing tabs and reading page text only. It cannot navigate, resize, click or capture seven-width screenshots. Therefore ADM-00 runtime acceptance cannot truthfully be marked PASS with available access. No synthetic test or CI was executed.
+- Prior Workspace roadmap reports post-deployment authenticated UAT and branch cleanup pending; do not confuse historic CI success with this branch's CI.
