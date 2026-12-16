@@ -51,3 +51,10 @@ Full render/state and backend contract inspection; Stitch evidence inventory; au
 - Jobs: unconditional form; Mentors: already decided records keep disabled approval controls, as above.
 - Browser connector supports listing tabs and reading page text only. It cannot navigate, resize, click or capture seven-width screenshots. Therefore ADM-00 runtime acceptance cannot truthfully be marked PASS with available access. No synthetic test or CI was executed.
 - Prior Workspace roadmap reports post-deployment authenticated UAT and branch cleanup pending; do not confuse historic CI success with this branch's CI.
+
+## Source-driven ADM-01/ADM-02 implementation evidence (owner-approved alternative to Stitch)
+- Owner explicitly approved React/TypeScript/CSS and reuse of existing EduAI design instead of mandatory Stitch. ADM-01 shell remains the existing grouped navigation with 6 groups, active-route state, mobile toggle and Escape dismissal; duplicate public homepage entry removed in frontend PR #70. Avoid replacing existing navigation/auth/API or the mature Finance/Commerce surfaces.
+- ADM-02 shared frontend primitives introduced in `src/features/dashboard/AdminDashboard/AdminPrimitives.tsx` and scoped CSS: `AdminEditorToggle`, `AdminStatus`, `AdminEmptyState`. Voucher, Scholarship and TMI pages now reuse the editor close action. Job, Voucher, Scholarship and TMI creation/editing panels are initially hidden until explicit action.
+- Regression tests: Admin navigation, Admin primitives and TMI create-on-demand. CI for previous frontend commit `3544a13` concluded success. New commits still require final CI and responsive/authenticated runtime checks before declaring phase DONE.
+- Deferred to later phase: membership card compact action redesign (ADM-04), mentor decision workflow (ADM-05), end-to-end seven-width production acceptance (ADM-06/07). These are not ADM-02 acceptance substitutes.
+- No deployment, merge or authenticated production UAT is asserted by this record.
