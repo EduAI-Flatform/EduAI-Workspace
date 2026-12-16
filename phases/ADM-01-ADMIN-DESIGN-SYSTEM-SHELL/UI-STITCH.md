@@ -1,6 +1,6 @@
 # ADM-01 Stitch Plan
 
-Stitch is mandatory.
+Owner decision (2026-12-16): Stitch is optional. React/TypeScript/CSS implementation and existing EduAI design tokens/components are approved as the design authority; document source-based visual review, responsive behavior and accessibility evidence.
 
 Use bounded prompts rather than one whole-admin generation:
 1. Desktop shell + grouped sidebar + page header language.

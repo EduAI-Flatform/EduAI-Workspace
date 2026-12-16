@@ -1,6 +1,6 @@
 # ADM-01 Acceptance
 
-- Stitch MCP evidence exists for every substantial shell redesign.
+- Substantial shell redesigns have source-based design rationale and responsive/accessibility verification; Stitch evidence is optional per owner decision (2026-12-16).
 - Desktop, tablet and mobile compositions are deliberate and coherent.
 - Navigation grouping, active state, identity and return-to-product behavior are defined.
 - Existing global token foundation is reused/adapted rather than replaced arbitrarily.
